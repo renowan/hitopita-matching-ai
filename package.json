@@ -1,0 +1,20 @@
+{
+  "name": "hitopita",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "bash scripts/check-env.sh && pnpm --parallel --filter @app/api --filter @app/web dev",
+    "dev:api": "bash scripts/check-env.sh && pnpm --filter @app/api dev",
+    "dev:web": "pnpm --filter @app/web dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @app/web lint",
+    "test": "pnpm -r --if-present test",
+    "db:generate": "pnpm --filter @app/api db:generate",
+    "db:migrate": "pnpm --filter @app/api db:migrate",
+    "db:seed": "pnpm --filter @app/api db:seed",
+    "env:sync": "bash scripts/sync-env.sh"
+  }
+}
