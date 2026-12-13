@@ -31,7 +31,7 @@ export function AppShell() {
         </div>
       </header>
       <div className="flex min-h-0 flex-1">
-        <main className="min-w-0 flex-1 overflow-auto bg-muted/40 p-6">
+        <main className="min-w-0 flex-1 overflow-auto p-6">
           <ItemList />
         </main>
         <aside className="flex w-96 shrink-0 flex-col border-l bg-card">

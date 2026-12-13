@@ -132,7 +132,7 @@ function QuickControls() {
       {primaryHue !== undefined && (
         <SliderField
           label="Primary の色相"
-          hint="ring・チャートなど同じ色相のトークンも連動（ライト/ダーク両方）"
+          hint="同じ系統（±12°）のトークンも同じ角度だけ回す（ライト/ダーク両方）"
           value={primaryHue}
           display={`${Math.round(primaryHue)}°`}
           min={0}
