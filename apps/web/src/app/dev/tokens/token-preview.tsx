@@ -53,7 +53,7 @@ export function TokenPreview() {
             const ratio = contrastRatio(a, b);
             const level = ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? "AA Large" : "NG";
             return (
-              <div key={`${bg}${fg}`} className="flex items-center gap-3 rounded-lg border p-2">
+              <div key={`${bg}${fg}`} className="flex items-center gap-3 rounded-xl border bg-card p-2">
                 <div
                   className="flex h-12 w-20 shrink-0 items-center justify-center rounded-md border text-sm font-medium"
                   style={{ background: `var(${bg})`, color: `var(${fg})` }}
@@ -78,7 +78,7 @@ export function TokenPreview() {
         </div>
       </Section>
 
-      <Section title="角丸" description="--radius を基準に段階を作る（globals.css）">
+      <Section title="角丸" description="--radius（= Radix の radius-2）を基準に、Radix Themes と同じ段階を作る（globals.css）">
         <div className="flex flex-wrap items-end gap-4">
           {["sm", "md", "lg", "xl", "2xl", "3xl", "4xl"].map((r) => (
             <div key={r} className="space-y-1 text-center">
@@ -89,8 +89,8 @@ export function TokenPreview() {
         </div>
       </Section>
 
-      <Section title="タイポグラフィ" description="Inter（英数字）+ Noto Sans JP。数字の桁を揃えるときは tabular">
-        <div className="space-y-2 rounded-lg border p-4">
+      <Section title="タイポグラフィ" description="Radix Themes と同じシステムフォント（日本語は OS の標準書体）。数字の桁を揃えるときは tabular">
+        <div className="space-y-2 rounded-xl border bg-card p-4">
           <p className="text-2xl font-bold">HitoPita 24px Bold</p>
           <p className="text-lg font-bold">セクション見出し 18px Bold</p>
           <p className="text-base">本文 16px：条件に合う候補を AI が探して、理由と一緒に提案します。</p>

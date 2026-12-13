@@ -26,6 +26,7 @@ type TunerState = {
 };
 
 const empty = (): ThemeTokens => ({ light: {}, dark: {} });
+const hueDistance = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
 /** 画面に効いている値。ダークで .dark に無いトークンはライトの値を継承する（CSS と同じ） */
 export function effectiveValue(s: Pick<TunerState, "base" | "overrides">, mode: ThemeMode, name: string): string | undefined {
@@ -67,8 +68,12 @@ export const useTuner = create<TunerState>()(
       resetAll: () => set({ overrides: empty() }),
       shiftHue: (anchor, hue) => {
         const s = get();
-        // 連動させる組は theme.css の値で決める（動かしている途中で別の色と色相が重なっても巻き込まない）
+        // 連動させる組は theme.css の値で決める（動かしている途中で別の色と色相が重なっても巻き込まない）。
+        // Radix のスケールは段ごとに色相が数度ずれるので、基準から ±12° 以内を「同じ系統」とみなし、同じ角度だけ回す
         const saved = (mode: ThemeMode, name: string) => effectiveValue({ base: s.base, overrides: empty() }, mode, name);
+        const anchorLight = parseOklch(saved("light", anchor) ?? "");
+        if (!anchorLight) return;
+        const delta = hue - anchorLight.h;
         for (const mode of ["light", "dark"] as const) {
           const anchorColor = parseOklch(saved(mode, anchor) ?? "");
           if (!anchorColor) continue;
@@ -76,9 +81,9 @@ export const useTuner = create<TunerState>()(
             // ダークで .dark に無いトークンはライト側の変更が継承されるので触らない
             if (mode === "dark" && !(name in (s.base?.dark ?? {}))) continue;
             const savedColor = parseOklch(saved(mode, name) ?? "");
-            if (!savedColor || savedColor.c < 0.005 || Math.abs(savedColor.h - anchorColor.h) > 1.5) continue;
+            if (!savedColor || savedColor.c < 0.015 || hueDistance(savedColor.h, anchorColor.h) > 12) continue;
             const current = parseOklch(effectiveValue(get(), mode, name) ?? "") ?? savedColor;
-            get().setToken(mode, name, formatOklch({ ...current, h: hue }));
+            get().setToken(mode, name, formatOklch({ ...current, h: (savedColor.h + delta + 360) % 360 }));
           }
         }
       },

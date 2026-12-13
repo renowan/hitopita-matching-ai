@@ -53,18 +53,28 @@ function Demo({ label, children, className }: { label?: string; children: ReactN
   );
 }
 
-const VARIANTS = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
+const VARIANTS = ["default", "secondary", "outline", "ghost", "danger", "warning", "destructive", "link"] as const;
 const SIZES = ["xs", "sm", "default", "lg"] as const;
+const VARIANT_LABEL: Record<(typeof VARIANTS)[number], string> = {
+  default: "solid",
+  secondary: "soft",
+  outline: "outline",
+  ghost: "ghost",
+  danger: "danger",
+  warning: "warning",
+  destructive: "destructive",
+  link: "link",
+};
 
 export function ComponentCatalog() {
   return (
     <div className="space-y-12">
-      <Section title="Button" description="variant × size。アイコンだけのボタンには aria-label を付ける">
-        <div className="space-y-4 rounded-lg border p-4">
+      <Section title="Button" description="Radix Themes の variant に対応（default = solid / secondary = soft / outline / ghost）。アイコンだけのボタンには aria-label を付ける">
+        <div className="space-y-4 rounded-xl border bg-card p-4">
           <Demo label="variant">
             {VARIANTS.map((v) => (
               <Button key={v} variant={v}>
-                {v}
+                {VARIANT_LABEL[v]}
               </Button>
             ))}
           </Demo>
@@ -98,21 +108,24 @@ export function ComponentCatalog() {
         </div>
       </Section>
 
-      <Section title="Badge">
+      <Section title="Badge" description="Radix と同じく soft が既定（default）。secondary は gray の soft">
         <Demo>
-          <Badge>default</Badge>
-          <Badge variant="secondary">secondary</Badge>
+          <Badge>soft</Badge>
+          <Badge variant="solid">solid</Badge>
+          <Badge variant="secondary">gray</Badge>
           <Badge variant="outline">outline</Badge>
+          <Badge variant="danger">danger</Badge>
           <Badge variant="destructive">destructive</Badge>
           <Badge className="bg-ai-subtle text-ai-foreground">
             <Sparkles /> AI 提案
           </Badge>
-          <Badge className="border-warning-border bg-warning text-warning-foreground">要確認</Badge>
+          <Badge variant="warning">warning</Badge>
+          <Badge className="border-warning-border bg-warning-subtle text-warning-foreground">要確認</Badge>
         </Demo>
       </Section>
 
       <Section title="フォーム" description="Label + 入力。エラーは aria-invalid と文言で示す">
-        <div className="grid gap-6 rounded-lg border p-4 sm:grid-cols-2">
+        <div className="grid gap-6 rounded-xl border bg-card p-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="d-name">名前</Label>
             <Input id="d-name" placeholder="山田 太郎" />
@@ -169,7 +182,7 @@ export function ComponentCatalog() {
       </Section>
 
       <Section title="切り替え" description="Tabs は表示の切り替え、ToggleGroup は絞り込み">
-        <div className="space-y-4 rounded-lg border p-4">
+        <div className="space-y-4 rounded-xl border bg-card p-4">
           <Tabs defaultValue="a">
             <TabsList>
               <TabsTrigger value="a">候補</TabsTrigger>
@@ -241,7 +254,7 @@ export function ComponentCatalog() {
             <CardContent className="space-y-2 text-sm">
               <p className="text-xs text-ai-foreground">✓ 一覧を確認 ✓ 条件を照合</p>
               <p>条件に合う候補が 3 件見つかりました。理由を添えて提案します。</p>
-              <p className="rounded-md border border-warning-border bg-warning px-2 py-1 text-xs text-warning-foreground">
+              <p className="rounded-md border border-warning-border bg-warning-subtle px-2 py-1 text-xs text-warning-foreground">
                 注意: 1 件は希望時期が合っていません
               </p>
             </CardContent>
@@ -258,7 +271,7 @@ export function ComponentCatalog() {
       </Section>
 
       <Section title="Table">
-        <div className="rounded-lg border">
+        <div className="rounded-xl border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
@@ -329,7 +342,7 @@ export function ComponentCatalog() {
                   <Button variant="outline">キャンセル</Button>
                 </DialogClose>
                 <DialogClose asChild>
-                  <Button variant="destructive">
+                  <Button variant="danger">
                     <Trash2 /> 削除
                   </Button>
                 </DialogClose>

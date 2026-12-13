@@ -33,7 +33,7 @@ export function DevShell({ children }: { children: ReactNode }) {
   const count = changeCount(overrides);
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground">
+    <div className="flex h-dvh flex-col text-foreground">
       {/* 試している変更をページ全体に当てる */}
       <style>{overrideCss(base, overrides)}</style>
 
